@@ -2,6 +2,8 @@
 # Simple Calculator
 # language: Python
 #==========================================================
+import math
+
 while True: 
   print("======== Simple Calculator ========")
 
@@ -16,6 +18,11 @@ while True:
     operator = input("Enter operator (+, -, *, /): ")
 
     num2 = float(input("Enter second number: "))
+
+    # float() also accepts "nan" and "inf", which are not real numbers
+    if math.isnan(num1) or math.isinf(num1) or math.isnan(num2) or math.isinf(num2):
+        print("Invalid input! Please enter numbers.")
+        continue
 
 
     if operator == '+':
@@ -38,6 +45,10 @@ while True:
     else:
         result = "Invalid operator!"
 
+
+    # a very big result can't be shown as a number (inf)
+    if result == math.inf or result == -math.inf:
+        result = "Error! The result is too large."
 
     print("Result:", result)
 
