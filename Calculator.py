@@ -7,7 +7,11 @@ while True:
 
   try:
 
-    num1 = float(input("Enter first number: "))
+    first = input("Enter first number (or q to quit): ")
+    if first.lower() == "q":
+        print("Goodbye!")
+        break
+    num1 = float(first)
  
     operator = input("Enter operator (+, -, *, /): ")
 
